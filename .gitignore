@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.db
+
+# Landing
+landing/node_modules/
+landing/dist/
+landing/.astro/
+
+# Deploy & server
+scripts/
+hestia/

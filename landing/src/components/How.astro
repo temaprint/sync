@@ -1,0 +1,25 @@
+---
+interface Props {
+  label: string;
+  steps: { num: string; text: string }[];
+}
+
+const { label, steps } = Astro.props;
+---
+
+<section class="py-24 px-6">
+  <div class="max-w-2xl mx-auto">
+    <h2 class="text-sm font-mono text-accent uppercase tracking-widest mb-12 text-center">
+      {label}
+    </h2>
+    <div class="space-y-4 font-mono text-sm">
+      {steps.map((step, i) => (
+        <div class="flex items-start gap-3 p-4 rounded-lg bg-dark-card border border-gray-800/50 hover:border-accent/20 transition-colors">
+          <span class="text-accent-cyan flex-shrink-0">{step.num}</span>
+          <p class="text-gray-300 leading-relaxed">{step.text}</p>
+          {i === steps.length - 1 && <span class="text-accent animate-pulse flex-shrink-0">█</span>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

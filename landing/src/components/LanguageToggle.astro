@@ -1,0 +1,32 @@
+---
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+---
+
+<div class="flex items-center gap-2">
+  <a
+    href="/"
+    class:list={[
+      "px-3 py-1 rounded-full text-sm font-medium transition-all",
+      current === "en"
+        ? "bg-accent text-white"
+        : "text-gray-500 hover:text-gray-300",
+    ]}
+  >
+    EN
+  </a>
+  <a
+    href="/ru"
+    class:list={[
+      "px-3 py-1 rounded-full text-sm font-medium transition-all",
+      current === "ru"
+        ? "bg-accent text-white"
+        : "text-gray-500 hover:text-gray-300",
+    ]}
+  >
+    RU
+  </a>
+</div>

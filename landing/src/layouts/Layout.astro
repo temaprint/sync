@@ -1,0 +1,107 @@
+---
+interface Props {
+  lang: string;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-dark text-gray-100 font-sans antialiased">
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-bg" class="fixed inset-0 pointer-events-none z-0 opacity-30"></canvas>
+
+    <!-- Page content -->
+    <div class="relative z-10">
+      <slot />
+    </div>
+
+    <script>
+      const canvas = document.getElementById('matrix-bg') as HTMLCanvasElement;
+      if (canvas) {
+        const ctx = canvas.getContext('2d')!;
+
+        const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF><{}[]|/\\$#@!%^&*';
+        const charArray = chars.split('');
+
+        const fontSize = 14;
+        let columns: number;
+        let drops: number[];
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isMobile = window.innerWidth < 768;
+
+        function initCanvas() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          columns = Math.floor(canvas.width / fontSize);
+          drops = Array(columns).fill(1).map(() => Math.random() * -100);
+        }
+
+        initCanvas();
+
+        let lastFrame = 0;
+        const fps = isMobile ? 15 : 30;
+        const frameInterval = 1000 / fps;
+        const maxDrops = isMobile ? 30 : 80;
+        const activeDrops = drops.slice(0, maxDrops);
+
+        function draw(timestamp: number) {
+          if (prefersReducedMotion) return;
+
+          const elapsed = timestamp - lastFrame;
+          if (elapsed < frameInterval) {
+            requestAnimationFrame(draw);
+            return;
+          }
+          lastFrame = timestamp;
+
+          ctx.fillStyle = 'rgba(10, 10, 15, 0.05)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          const color = Math.random() > 0.7 ? '#00f0ff' : '#00ff41';
+          ctx.font = `${fontSize}px monospace`;
+
+          for (let i = 0; i < Math.min(columns, maxDrops); i++) {
+            const char = charArray[Math.floor(Math.random() * charArray.length)];
+            const x = i * fontSize;
+            const y = drops[i] * fontSize;
+
+            ctx.fillStyle = color;
+            ctx.globalAlpha = Math.random() * 0.3 + 0.1;
+            ctx.fillText(char, x, y);
+            ctx.globalAlpha = 1;
+
+            if (y > canvas.height && Math.random() > 0.975) {
+              drops[i] = 0;
+            }
+            drops[i]++;
+          }
+
+          requestAnimationFrame(draw);
+        }
+
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', () => {
+          initCanvas();
+        });
+      }
+    </script>
+  </body>
+</html>

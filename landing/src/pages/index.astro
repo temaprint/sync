@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Problem from '../components/Problem.astro';
+import Features from '../components/Features.astro';
+import How from '../components/How.astro';
+import CTA from '../components/CTA.astro';
+import LanguageToggle from '../components/LanguageToggle.astro';
+import en from '../i18n/en';
+
+const t = en;
+---
+
+<Layout lang="en" title={t.meta.title} description={t.meta.description}>
+  <!-- Nav -->
+  <nav class="fixed top-0 w-full z-50 bg-dark/80 backdrop-blur-xl border-b border-accent/10">
+    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between font-mono text-sm">
+      <span class="text-accent font-bold">~/syncbot<span class="animate-pulse text-accent">_</span></span>
+      <div class="flex items-center gap-6">
+        <a href="#features" class="text-gray-500 hover:text-accent transition-colors hidden md:block">{t.nav.features}</a>
+        <a href="#how" class="text-gray-500 hover:text-accent transition-colors hidden md:block">{t.nav.how}</a>
+        <a href="https://t.me/sync_t3ma_bot" target="_blank" class="px-4 py-1.5 border border-accent/40 text-accent hover:bg-accent/10 rounded-lg transition-all">{t.nav.try}</a>
+        <LanguageToggle current="en" />
+      </div>
+    </div>
+  </nav>
+
+  <Hero
+    badge={t.hero.badge}
+    title={t.hero.title}
+    titleAfter={t.hero.titleAfter}
+    subtitle={t.hero.subtitle}
+    cta={t.hero.cta}
+    note={t.hero.note}
+  />
+
+  <Problem label={t.problem.label} items={t.problem.items} />
+
+  <div id="features"></div>
+  <Features label={t.features.label} items={t.features.items} />
+
+  <div id="how"></div>
+  <How label={t.how.label} steps={t.how.steps} />
+
+  <CTA
+    title={t.cta.title}
+    subtitle={t.cta.subtitle}
+    button={t.cta.button}
+    note={t.cta.note}
+  />
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 border-t border-accent/10">
+    <div class="max-w-5xl mx-auto flex items-center justify-between text-sm text-gray-600 font-mono">
+      <span>{t.footer.made}</span>
+      <span class="text-accent/40">{t.footer.bot}</span>
+    </div>
+  </footer>
+</Layout>

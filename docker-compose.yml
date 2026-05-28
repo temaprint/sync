@@ -1,0 +1,43 @@
+name: syncbot
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-syncbot}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-syncbot}
+      POSTGRES_DB: ${DB_NAME:-syncbot}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-syncbot}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redisdata:/data
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:${APP_PORT:-8000}"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://${DB_USER:-syncbot}:${DB_PASSWORD:-syncbot}@db:5432/${DB_NAME:-syncbot}
+      - REDIS_URL=redis://redis:6379/0
+
+volumes:
+  pgdata:
+  redisdata:
